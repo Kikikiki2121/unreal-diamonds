@@ -2,8 +2,6 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Unreal Diamonds</title>
-<meta name="claude:search" content="Превью мобильной витрины Telegram Mini App для магазина украшений Unreal Diamonds. Каталог из 30 украшений с видео, ценой в долларах крупно и в рублях мелким шрифтом, кнопка заказа-заглушка. Тёмная тема в синих тонах, карточки товаров в сетке.">
-
 <style>
 :root{--bg:#0a0e1e;--card:#131a33;--line:#222c52;--txt:#eef3ff;--mut:#8fa0c8;--acc:#7fb2ff;--acc2:#b9d6ff}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -12,17 +10,31 @@ header{display:flex;align-items:center;gap:12px;padding:16px 16px 10px}
 header img{width:46px;height:46px;border-radius:50%}
 header h1{font-size:19px;letter-spacing:.5px}
 header p{color:var(--mut);font-size:12.5px}
-.cur{margin-left:auto;display:flex;background:var(--card);border-radius:20px;padding:3px}
-.cur button{background:none;border:0;color:var(--mut);padding:6px 12px;border-radius:16px;font-size:13px}
-.cur button.on{background:var(--acc);color:#06122b;font-weight:600}
-.perks{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+.perks,.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+.perks::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
 .perks span{flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;color:var(--acc2)}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:18px;padding:8px 14px;font-size:13.5px}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#06122b;font-weight:600}
+.sel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:2px 16px 8px}
+.sel select{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 8px;font-size:13px;appearance:none;-webkit-appearance:none}
+.cnt{padding:2px 16px 10px;color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between}
+.cnt a{color:var(--acc);text-decoration:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0d1328}
 .card .b{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
 .card h3{font-size:13px;font-weight:500;line-height:1.3}
-.card .p{margin-top:auto;font-weight:700;font-size:17px;color:var(--acc2)}.card .p small{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}
+.card .p{margin-top:auto;font-weight:700;font-size:17px;color:var(--acc2)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.info{margin:22px 16px 0;display:grid;gap:10px}
+.info h2{font-size:17px;margin-bottom:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--acc)}
+details[open] summary::after{content:"−"}
+details p,details ol{margin-top:8px;color:#cfdaf7;font-size:13.5px}
+details ol{padding-left:18px;display:grid;gap:5px}
 .modal{position:fixed;inset:0;background:rgba(3,6,16,.86);display:none;z-index:9;overflow:auto}
 .modal.open{display:block}
 .sheet{max-width:520px;margin:0 auto;min-height:100%;background:var(--bg);padding-bottom:30px}
@@ -30,38 +42,78 @@ header p{color:var(--mut);font-size:12.5px}
 .sheet .in{padding:14px 16px}
 .sheet h2{font-size:18px;margin-bottom:6px}
 .sheet .par{color:var(--mut);margin-bottom:10px}
-.price{font-size:26px;font-weight:700;color:var(--acc2);margin:8px 0}
-.price small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.price{font-size:28px;font-weight:700;color:var(--acc2);margin:8px 0}
 ul.f{list-style:none;padding:0;display:grid;gap:8px;margin:12px 0 16px;font-size:13.5px;color:#cfdaf7}
 .btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#8fc0ff,#5d93ee);color:#06122b}
+.ask{margin-top:14px;color:var(--mut);font-size:12.5px}
+.q{display:grid;gap:8px;margin-top:8px}
+.q button{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 13px;font-size:13.5px}
 .x{position:fixed;top:12px;right:12px;z-index:10;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 16px}
 </style></head><body>
-<header><img src="logo.png" alt=""><div><h1>Unreal Diamonds</h1><p>Ювелирные украшения с камнями</p></div>
-</header>
+<header><img src="logo.png" alt=""><div><h1>Unreal Diamonds</h1><p>Ювелирные украшения с камнями</p></div></header>
 <div class="perks"><span>🚚 Доставка по России — 7 дней</span><span>🌍 По миру 7–14 дней</span><span>🔒 Оплата через гаранта</span><span>✅ Независимая экспертиза</span></div>
+<div class="chips" id="cats"></div>
+<div class="chips" id="cols"></div>
+<div class="sel">
+ <select id="fp"><option value="">Любая цена</option><option value="0-100000">до 100 000 ₽</option><option value="100000-200000">100–200 тыс. ₽</option><option value="200000-400000">200–400 тыс. ₽</option><option value="400000-9999999">от 400 тыс. ₽</option></select>
+ <select id="fw"><option value="">Любой вес</option><option value="0-1.5">до 1.5 ct</option><option value="1.5-3">1.5–3 ct</option><option value="3-5">3–5 ct</option><option value="5-999">от 5 ct</option></select>
+ <select id="so"><option value="">По умолчанию</option><option value="pa">Цена ↑</option><option value="pd">Цена ↓</option><option value="wa">Вес ↑</option><option value="wd">Вес ↓</option></select>
+</div>
+<div class="cnt"><span id="n"></span><a href="#" id="rs">Сбросить</a></div>
 <div class="grid" id="grid"></div>
-<footer>Цены указаны с учётом выкупа и проверки изделия.<br>Полную стоимость уточняйте при заказе.</footer>
+<section class="info" id="info">
+ <h2>Как это работает</h2>
+ <details><summary>Что за камни в украшениях?</summary><p>Это камни, выращенные в лаборатории. Их химический состав и кристаллическая структура такие же, как у добытых, отличается только происхождение. Мы всегда пишем это прямо и не выдаём их за добытые. К каждому камню прилагается сертификат лаборатории, а характеристики (вес, цвет, чистота) указаны в карточке.</p></details>
+ <details><summary>Как проходит покупка</summary><ol><li>Выбираете изделие и нажимаете «Заказать», открывается чат с менеджером.</li><li>Мы проверяем изделие до выкупа.</li><li>После выкупа относим изделие мастеру на независимую экспертизу и получаем дополнительный сертификат.</li><li>Отправляем вам. По России доставка 7 дней, по миру 7–14 дней.</li></ol></details>
+ <details><summary>Оплата через гаранта</summary><p>Можно оплатить через гаранта (2% от сделки). Деньги хранятся у гаранта. Изделие попадает к мастеру в вашем городе, он вскрывает коробку на видео и подтверждает, что это то самое изделие. После этого деньги получает продавец.</p></details>
+ <details><summary>Что входит в цену</summary><p>Цены указаны в рублях и включают выкуп и проверку изделия. Стоимость доставки в ваш город уточняйте у менеджера при заказе.</p></details>
+</section>
+<footer>Расчёт в рублях.<br>Полную стоимость уточняйте при заказе.</footer>
 <div class="modal" id="m"><button class="x" id="mx">✕</button><div class="sheet" id="sh"></div></div>
 <script>
+const ADMIN='durov'; // username менеджера в Telegram, без @ (заглушка)
 const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0a0e1e');tg.setBackgroundColor('#0a0e1e')}catch(e){}}
 let items=[];
-const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
-const usd=i=>'$'+fmt(i.usd),rub=i=>fmt(i.rub)+' ₽';
+const CATS=[['','Все'],['ring','Кольца'],['earrings','Серьги'],['pendant','Колье и подвески']];
+const COLS=[['','Любой цвет'],['white','Бесцветные'],['pink','Розовые'],['yellow','Жёлтые'],['blue','Голубые'],['green','Зелёные']];
+let cat='',col='';
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+const rub=i=>fmt(i.rub)+' ₽';
+function chips(el,arr,cur,set){el.innerHTML=arr.map(([k,l])=>`<button data-k="${k}" class="${k===cur?'on':''}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.k);draw()}}}
+function range(v){if(!v)return null;const[a,b]=v.split('-').map(Number);return[a,b]}
 function draw(){
- grid.innerHTML=items.map(i=>`<div class="card" data-id="${i.id}"><img loading="lazy" src="${i.img}" alt=""><div class="b"><h3>${i.title}</h3><div class="p">${usd(i)}<small>${rub(i)}</small></div></div></div>`).join('');
+ chips(cats,CATS,cat,k=>cat=k);chips(cols,COLS,col,k=>col=k);
+ const p=range(fp.value),w=range(fw.value);
+ let l=items.filter(i=>(!cat||i.cat===cat)&&(!col||i.color===col)&&(!p||(i.rub>=p[0]&&i.rub<p[1]))&&(!w||(i.ct>=w[0]&&i.ct<w[1])));
+ const s=so.value;if(s==='pa')l.sort((a,b)=>a.rub-b.rub);if(s==='pd')l.sort((a,b)=>b.rub-a.rub);if(s==='wa')l.sort((a,b)=>a.ct-b.ct);if(s==='wd')l.sort((a,b)=>b.ct-a.ct);
+ n.textContent='Найдено: '+l.length;
+ grid.innerHTML=l.length?l.map(i=>`<div class="card" data-id="${i.id}"><img loading="lazy" src="${i.img}" alt=""><div class="b"><h3>${i.title}</h3><div class="p">${rub(i)}</div></div></div>`).join(''):'<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.</div>';
 }
+[fp,fw,so].forEach(e=>e.onchange=draw);
+rs.onclick=e=>{e.preventDefault();cat='';col='';fp.value='';fw.value='';so.value='';draw()};
+function send(i,q){
+ const ref='Украшение: '+i.title+' ('+i.params+'), '+rub(i)+', арт. '+i.id+'.';
+ const msg='Привет! Меня заинтересовало это украшение. '+ref+' '+q;
+ const url='https://t.me/'+ADMIN+'?text='+encodeURIComponent(msg);
+ if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');
+}
+const QS=[
+ ['Как проходит оплата и какие гарантии?','Расскажите, как проходит оплата и какие гарантии.'],
+ ['Какой сертификат и что за камень?','Расскажите подробнее про камень и сертификат.'],
+ ['Сколько выйдет с доставкой в мой город?','Сколько выйдет с доставкой до моего города?'],
+ ['Можно посмотреть ещё фото и видео?','Можно ли посмотреть ещё фото и видео этого изделия?'],
+ ['Есть похожие варианты?','Есть ли похожие варианты, может быть, другой вес или цена?']
+];
 function open_(i){
- sh.innerHTML=`<video src="${i.video}" poster="${i.img}" autoplay muted loop playsinline controls></video><div class="in"><h2>${i.title}</h2><div class="par">${i.params}</div>
- <div class="price">${usd(i)}<small>${rub(i)}</small></div>
- <ul class="f"><li>✅ Проверяем изделие до выкупа, после выкупа — независимая экспертиза у мастера и дополнительный сертификат на камень (камень выращен в лаборатории)</li><li>🚚 Доставка по России — 7 дней, по миру — 7–14 дней</li><li>🔒 Можно оплатить через гаранта (2% от сделки)</li><li>💳 Оплата в рублях или криптовалюте</li></ul>
- <button class="btn" id="ord">Заказать</button></div>`;
+ sh.innerHTML=`<video src="${i.video}" poster="${i.img}" preload="auto" autoplay muted loop playsinline controls></video><div class="in"><h2>${i.title}</h2><div class="par">${i.params}</div>
+ <div class="price">${rub(i)}</div>
+ <ul class="f"><li>✅ Проверяем изделие до выкупа, после выкупа — независимая экспертиза у мастера и дополнительный сертификат на камень (камень выращен в лаборатории)</li><li>🚚 Доставка по России — 7 дней, по миру — 7–14 дней</li><li>🔒 Можно оплатить через гаранта (2% от сделки)</li></ul>
+ <button class="btn" id="ord">Заказать — написать менеджеру</button>
+ <div class="ask">Или спросите о главном:</div><div class="q" id="q">${QS.map((x,k)=>`<button data-k="${k}">${x[0]}</button>`).join('')}</div></div>`;
  m.classList.add('open');document.body.style.overflow='hidden';
- document.getElementById('ord').onclick=()=>order(i);
-}
-function order(i){
- const msg='Оформление заказа в витрине скоро будет доступно. Пока можно написать нам в канале Unreal Diamonds.';
- if(tg&&tg.showPopup)tg.showPopup({title:'Скоро',message:msg,buttons:[{type:'ok'}]});else alert(msg);
+ ord.onclick=()=>send(i,'Есть мысли его заказать? Не могли бы рассказать подробнее, как происходит оплата, какие гарантии и вообще, может быть, есть какая-то ещё информация?');
+ q.onclick=e=>{const b=e.target.closest('button');if(b)send(i,QS[b.dataset.k][1])};
 }
 function close_(){m.classList.remove('open');document.body.style.overflow='';sh.innerHTML=''}
 grid.onclick=e=>{const c=e.target.closest('.card');if(c)open_(items.find(x=>x.id==c.dataset.id))};
