@@ -155,8 +155,9 @@ function draw(){
 rs.onclick=e=>{e.preventDefault();cat='';col='';fp.value='';fw.value='';so.value='';draw()};
 function openLink(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
 function send(i,q){
- const ref='Украшение: '+i.title+' ('+i.params+'), '+rub(i)+', арт. '+i.id+'.';
- const msg='Здравствуйте! Хочу заказать это украшение. '+ref+(q?' '+q:'')+' Подскажите, пожалуйста, как оформить заказ.';
+ const link=SITE+'#i='+i.id;
+ const msg=q?'Здравствуйте! Интересует это украшение: '+i.title+', '+rub(i)+'. '+q+'\n'+link
+  :'Здравствуйте! Хочу заказать это украшение: '+i.title+', '+rub(i)+'.\n'+link;
  openLink('https://t.me/'+ADMIN+'?text='+encodeURIComponent(msg));
 }
 const QS=[
@@ -204,7 +205,7 @@ function render(dir){
  if(!nativeBack)bk.onclick=close_;
  pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
  sh.onclick=wish.onclick=()=>shareSheet(i);
- ord.onclick=()=>send(i,'Есть мысли его заказать? Не могли бы рассказать подробнее, как происходит оплата, какие гарантии и вообще, может быть, есть какая-то ещё информация?');
+ ord.onclick=()=>send(i,'');
  q.onclick=e=>{const b=e.target.closest('button');if(b)send(i,QS[b.dataset.k][1])};
  let sx=0,sy=0;
  m.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
