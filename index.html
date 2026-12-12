@@ -121,12 +121,14 @@ ul.f li::before{content:"";position:absolute;left:1px;top:.6em;width:5px;height:
  <details><summary>Что за камни в украшениях?</summary><p>Это камни, выращенные в лаборатории. Их химический состав и кристаллическая структура такие же, как у добытых, отличается только происхождение. Мы всегда пишем это прямо и не выдаём их за добытые. К каждому камню прилагается сертификат лаборатории, а характеристики (вес, цвет, чистота) указаны в карточке.</p></details>
  <details><summary>Как проходит покупка</summary><ol><li>Выбираете изделие и нажимаете «Заказать», открывается чат с менеджером.</li><li>Мы проверяем изделие до выкупа.</li><li>После выкупа относим изделие мастеру на независимую экспертизу и получаем дополнительный сертификат.</li><li>Отправляем вам. По России доставка 7 дней, по миру 7–14 дней.</li></ol></details>
  <details><summary>Оплата через гаранта</summary><p>Можно оплатить через гаранта (2% от сделки). Деньги хранятся у гаранта. Изделие попадает к мастеру в вашем городе, он вскрывает коробку на видео и подтверждает, что это то самое изделие. После этого деньги получает продавец.</p></details>
+ <details><summary>Можно ли посмотреть отзывы?</summary><p>Да, нажмите «Заказать» и спросите у менеджера, он пришлёт отзывы и примеры выполненных заказов. Свежие находки и истории мы публикуем в канале Unreal Diamonds.</p></details>
+ <details><summary>Что, если изделие не понравится?</summary><p>До выкупа мы проверяем изделие и присылаем фото и видео, вы видите его заранее. Условия по конкретному заказу менеджер называет до оплаты.</p></details>
  <details><summary>Что входит в цену</summary><p>Цены указаны в рублях и включают выкуп и проверку изделия. Стоимость доставки в ваш город уточняйте у менеджера при заказе.</p></details>
 </section>
 <footer>Расчёт в рублях · полную стоимость уточняйте при заказе</footer>
 <div class="modal" id="m"></div>
 <script>
-const ADMIN='durov'; // username менеджера в Telegram, без @ (заглушка)
+const ADMIN='labgemdeal'; // менеджер в Telegram, без @
 const SITE='https://kikikiki2121.github.io/unreal-diamonds/';
 const IC={"back": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m14.5 5.5-6.5 6.5 6.5 6.5\"/></svg>", "prev": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m14.5 5-7 7 7 7\"/></svg>", "next": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9.5 5 7 7-7 7\"/></svg>", "share": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V4M8 8l4-4 4 4M6 12v6.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V12\"/></svg>", "expand": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/></svg>", "shrink": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 10h-5V5M5 14h5v5M14 10l6-6M10 14l-6 6\"/></svg>", "story": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke-dasharray=\"3 2.4\"/><path d=\"M12 8.5v7M8.5 12h7\"/></svg>", "friend": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 4 10.5 13.5M20 4l-6 16-3.5-6.5L4 10z\"/></svg>", "link": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg>"};
 const tg=window.Telegram&&Telegram.WebApp;
@@ -154,7 +156,7 @@ rs.onclick=e=>{e.preventDefault();cat='';col='';fp.value='';fw.value='';so.value
 function openLink(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
 function send(i,q){
  const ref='Украшение: '+i.title+' ('+i.params+'), '+rub(i)+', арт. '+i.id+'.';
- const msg='Привет! Меня заинтересовало это украшение. '+ref+' '+q;
+ const msg='Здравствуйте! Хочу заказать это украшение. '+ref+(q?' '+q:'')+' Подскажите, пожалуйста, как оформить заказ.';
  openLink('https://t.me/'+ADMIN+'?text='+encodeURIComponent(msg));
 }
 const QS=[
@@ -162,6 +164,8 @@ const QS=[
  ['Какой сертификат и что за камень?','Расскажите подробнее про камень и сертификат.'],
  ['Сколько выйдет с доставкой в мой город?','Сколько выйдет с доставкой до моего города?'],
  ['Можно посмотреть ещё фото и видео?','Можно ли посмотреть ещё фото и видео этого изделия?'],
+ ['Как проходит выкуп и доставка?','Расскажите, как проходит выкуп, проверка и доставка до моего города.'],
+ ['Можно посмотреть отзывы?','Можно ли посмотреть отзывы покупателей?'],
  ['Есть похожие варианты?','Есть ли похожие варианты, может быть, другой вес или цена?']
 ];
 let list=[],cur=0,closeTimer=0;
