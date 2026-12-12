@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px;lette
 /* ---------- viewer ---------- */
 .modal{position:fixed;inset:0;background:#000;z-index:9;height:100dvh;overflow:hidden;visibility:hidden;opacity:0;transform:scale(.985);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s;overscroll-behavior:contain}
 .modal.open{visibility:visible;opacity:1;transform:none;transition:opacity .26s var(--out),transform .26s var(--out)}
-.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+.stage{position:absolute;top:0;left:0;right:0;bottom:var(--sb,0px);transition:bottom .32s var(--drawer);display:flex;align-items:center;justify-content:center;background:#000}
 .stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 .tap{position:absolute;inset:0;touch-action:pan-y}
 .pp{position:absolute;left:50%;top:42%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(14,12,10,.5);border:1px solid rgba(243,237,227,.18);color:var(--txt);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .16s ease,transform .16s var(--out)}
@@ -67,7 +67,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px;lette
 .fab svg{width:21px;height:21px}
 .back{left:12px;top:calc(env(safe-area-inset-top) + 14px)}
 .side{right:12px}
-.nav{position:absolute;z-index:5;top:38%;width:56px;height:120px;margin-top:-60px;border:0;background:none;color:#fff;display:flex;align-items:center;opacity:.55;transition:opacity .16s ease,transform .16s var(--out)}
+.nav{position:absolute;z-index:5;top:calc((100dvh - var(--sb,200px))/2);width:56px;height:120px;margin-top:-60px;border:0;background:none;color:#fff;display:flex;align-items:center;opacity:.55;transition:opacity .16s ease,transform .16s var(--out)}
 .nav svg{width:30px;height:30px;filter:drop-shadow(0 0 3px rgba(0,0,0,.7))}
 .nav.l{left:0;justify-content:flex-start;padding-left:8px}
 .nav.r{right:0;justify-content:flex-end;padding-right:8px}
@@ -76,14 +76,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px;lette
 .modal.exp .side,.modal.exp .nav{opacity:0;pointer-events:none}
 .side,.nav{transition-property:opacity,transform}
 .cnt2{position:absolute;z-index:6;right:14px;top:calc(env(safe-area-inset-top) + 24px);color:rgba(243,237,227,.8);font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.panel{position:absolute;left:0;right:0;bottom:0;z-index:7;background:linear-gradient(180deg,rgba(14,12,10,0) 0,rgba(14,12,10,.9) 30px,var(--bg) 64px);padding:44px 18px calc(env(safe-area-inset-bottom) + 14px);max-height:84dvh;overflow:auto;overscroll-behavior:contain;transition:transform .32s var(--drawer)}
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:7;background:var(--bg);border-top:1px solid var(--line);padding:16px 18px calc(env(safe-area-inset-bottom) + 14px);max-height:84dvh;overflow:auto;overscroll-behavior:contain;transition:transform .32s var(--drawer)}
 .panel.hide{transform:translateY(100%)}
-.panel.open{background:var(--bg);padding-top:16px}
 .hd{display:flex;align-items:flex-start;gap:10px}
 .hd h2{font:500 17px/1.3 var(--serif);flex:1}
 .more{flex:none;background:none;border:0;color:var(--gold);font-size:13px;padding:6px 0 6px 8px}
 .par{color:var(--mut);margin:8px 0 0;font-size:13.5px;display:none}
 .panel.open .par,.panel.open ul.f,.panel.open .ask,.panel.open .q{display:block}
+#wish{display:none}.panel.open #wish{display:block}
 .price{font:500 28px/1.1 var(--serif);color:var(--gold2);margin:10px 0 14px;font-variant-numeric:lining-nums}
 ul.f{list-style:none;padding:0;display:none;margin:4px 0 16px;font-size:13.5px;color:var(--mut)}
 ul.f li{margin-bottom:9px;padding-left:16px;position:relative}
@@ -180,8 +180,8 @@ function render(dir){
  <div class="cnt2">${cur+1} / ${list.length}</div>
  <button class="nav l" id="pv" aria-label="Предыдущее" ${cur===0?'hidden':''}>${IC.prev}</button>
  <button class="nav r" id="nx" aria-label="Следующее" ${cur===list.length-1?'hidden':''}>${IC.next}</button>
- <button class="fab side" id="sh" style="bottom:calc(var(--ph,200px) + 62px)" aria-label="Поделиться желанием">${IC.share}</button>
- <button class="fab side" id="fs" style="bottom:calc(var(--ph,200px) + 12px)" aria-label="Развернуть видео">${IC.expand}</button>
+ <button class="fab side" id="sh" style="bottom:calc(var(--sb,200px) + 62px)" aria-label="Поделиться желанием">${IC.share}</button>
+ <button class="fab side" id="fs" style="bottom:calc(var(--sb,200px) + 12px)" aria-label="Развернуть видео">${IC.expand}</button>
  <div class="panel" id="pn"><div class="hd"><h2>${i.title}</h2><button class="more" id="mo">Подробнее</button></div>
  <div class="par">${i.params}</div>
  <div class="price">${rub(i)}</div>
@@ -190,8 +190,8 @@ function render(dir){
  <button class="btn ghost" id="wish">${IC.share}Поделиться желанием</button>
  <div class="ask">Или спросите о главном:</div><div class="q" id="q">${QS.map((x,k)=>`<button data-k="${k}">${x[0]}</button>`).join('')}</div></div>`;
  const v=document.getElementById('vd'),pnl=document.getElementById('pn');
- const setPh=()=>m.style.setProperty('--ph',(pnl.classList.contains('hide')?0:pnl.offsetHeight)+'px');
- setTimeout(setPh,50);
+ const setPh=()=>{if(!pnl.classList.contains('open'))m.style.setProperty('--sb',(pnl.classList.contains('hide')?0:pnl.offsetHeight)+'px')};
+ setPh();setTimeout(setPh,60);
  if(dir)st.animate([{opacity:0,transform:'translateX('+(dir*28)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
  const biEl=document.getElementById('bi');v.ontimeupdate=()=>{biEl.style.width=(v.currentTime/(v.duration||1)*100)+'%'};
  tap.onclick=()=>{if(v.paused){v.play();pp.classList.remove('show')}else{v.pause();pp.classList.add('show')}};
