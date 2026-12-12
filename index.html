@@ -64,6 +64,11 @@ ul.f li{margin-bottom:8px}
 .q{display:none;gap:8px;margin-top:8px}
 .q button{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 13px;font-size:13.5px;margin-bottom:8px;width:100%}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 16px}
+.btn.ghost{background:rgba(255,255,255,.08);color:#dfe6ff;border:1px solid rgba(255,255,255,.14);margin-top:8px}
+.shs{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.shb{width:100%;background:#12172b;border-radius:20px 20px 0 0;padding:18px 16px 22px;box-sizing:border-box}
+.shb h4{margin:0 0 6px;font-size:18px;color:#fff}.shb p{margin:0 0 14px;font-size:13px;color:#9aa6c9;line-height:1.4}
+.shb .btn{margin-top:8px}.shb .cl{width:100%;margin-top:10px;background:none;border:0;color:#9aa6c9;font-size:14px;padding:8px}
 </style></head><body>
 <header><img src="logo.png" alt=""><div><h1>Unreal Diamonds</h1><p>Ювелирные украшения с камнями</p></div></header>
 <div class="perks"><span>🚚 Доставка по России — 7 дней</span><span>🌍 По миру 7–14 дней</span><span>🔒 Оплата через гаранта</span><span>✅ Независимая экспертиза</span></div>
@@ -133,12 +138,14 @@ function render(){
  <button class="fab back" id="bk" aria-label="Назад">‹</button>
  <div class="cnt2">${cur+1} / ${list.length}</div>
  <button class="fab side" id="snd" style="bottom:calc(var(--ph,200px) + 66px)" aria-label="Звук">🔇</button>
+ <button class="fab side" id="sh" style="bottom:calc(var(--ph,200px) + 120px)" aria-label="Поделиться желанием">♡</button>
  <button class="fab side" id="fs" style="bottom:calc(var(--ph,200px) + 12px)" aria-label="Развернуть видео">⤢</button>
  <div class="panel" id="pn"><div class="hd"><h2>${i.title}</h2><button class="more" id="mo">Подробнее ⌃</button></div>
  <div class="par">${i.params}</div>
  <div class="price">${rub(i)}</div>
  <ul class="f"><li>✅ Проверяем изделие до выкупа, после выкупа — независимая экспертиза у мастера и дополнительный сертификат на камень (камень выращен в лаборатории)</li><li>🚚 Доставка по России — 7 дней, по миру — 7–14 дней</li><li>🔒 Можно оплатить через гаранта (2% от сделки)</li></ul>
  <button class="btn" id="ord">Заказать — написать менеджеру</button>
+ <button class="btn ghost" id="wish">💌 Поделиться желанием</button>
  <div class="ask">Или спросите о главном:</div><div class="q" id="q">${QS.map((x,k)=>`<button data-k="${k}">${x[0]}</button>`).join('')}</div></div>`;
  const v=document.getElementById('vd'),pnl=document.getElementById('pn');
  const setPh=()=>m.style.setProperty('--ph',(pnl.classList.contains('hide')?0:pnl.offsetHeight)+'px');
@@ -149,14 +156,34 @@ function render(){
  fs.onclick=()=>{const h=pnl.classList.toggle('hide');fs.textContent=h?'⤡':'⤢';setPh()};
  mo.onclick=()=>{const o=pnl.classList.toggle('open');mo.textContent=o?'Свернуть ⌄':'Подробнее ⌃';setTimeout(setPh,30)};
  bk.onclick=close_;
+ sh.onclick=wish.onclick=()=>shareSheet(i);
  ord.onclick=()=>send(i,'Есть мысли его заказать? Не могли бы рассказать подробнее, как происходит оплата, какие гарантии и вообще, может быть, есть какая-то ещё информация?');
  q.onclick=e=>{const b=e.target.closest('button');if(b)send(i,QS[b.dataset.k][1])};
  let sx=0,sy=0;
  m.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
  m.ontouchend=e=>{if(pnl.contains(e.target))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?1:-1)}else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5){close_()}};
 }
+const SITE='https://kikikiki2121.github.io/unreal-diamonds/';
+function itemLink(i){return SITE+'#i='+i.id}
+function shareText(i){return '✨ Моё желание — '+i.title+' ('+i.params+'), '+rub(i)+'. Посмотри, какая красота:'}
+function shareSheet(i){
+ let o=document.getElementById('shs');if(o)o.remove();
+ const d=document.createElement('div');d.id='shs';d.className='shs';
+ d.innerHTML=`<div class="shb"><h4>Рассказать о желании</h4><p>Отправьте ссылку именно на это украшение: себе в историю или тому, кто сможет его подарить.</p>
+ <button class="btn" data-a="story">📲 В историю Telegram</button>
+ <button class="btn ghost" data-a="friend">👤 Отправить другу</button>
+ <button class="btn ghost" data-a="copy">🔗 Скопировать ссылку</button>
+ <button class="cl" data-a="x">Закрыть</button></div>`;
+ m.appendChild(d);
+ d.onclick=e=>{const b=e.target.closest('button');if(e.target===d||(b&&b.dataset.a==='x')){d.remove();return}if(!b)return;const a=b.dataset.a,url=itemLink(i);
+  if(a==='friend'){const u='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText(i));if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');d.remove()}
+  else if(a==='story'){if(tg&&tg.shareToStory){try{tg.shareToStory(SITE+i.video,{text:'✨ '+i.title+' — '+rub(i),widget_link:{url:url,name:'Смотреть украшение'}});d.remove();return}catch(err){}}
+   const u='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText(i));if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');d.remove()}
+  else if(a==='copy'){const done=()=>{b.textContent='✅ Ссылка скопирована'};try{navigator.clipboard.writeText(url).then(done,done)}catch(err){done()}}
+ };
+}
 function go(d){const n=cur+d;if(n<0||n>=list.length)return;cur=n;render()}
 function close_(){m.classList.remove('open');document.body.style.overflow='';m.innerHTML='';if(tg&&tg.BackButton){tg.BackButton.offClick(close_);tg.BackButton.hide()}}
 grid.onclick=e=>{const c=e.target.closest('.card');if(c)open_(items.find(x=>x.id==c.dataset.id))};
-fetch('items.json').then(r=>r.json()).then(j=>{items=j;draw()});
+fetch('items.json').then(r=>r.json()).then(j=>{items=j;draw();const h=(location.hash.match(/i=(\w+)/)||[])[1];const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;const id=h||(sp&&(sp.match(/item_(\w+)/)||[])[1]);if(id){const it=items.find(x=>String(x.id)===String(id));if(it)open_(it)}});
 </script></body></html>
