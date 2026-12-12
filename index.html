@@ -1,83 +1,118 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0c0a">
 <title>Unreal Diamonds</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0a0e1e;--card:#131a33;--line:#222c52;--txt:#eef3ff;--mut:#8fa0c8;--acc:#7fb2ff;--acc2:#b9d6ff}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
-header{display:flex;align-items:center;gap:12px;padding:16px 16px 10px}
-header img{width:46px;height:46px;border-radius:50%}
-header h1{font-size:19px;letter-spacing:.5px}
-header p{color:var(--mut);font-size:12.5px}
-.perks,.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+:root{--bg:#0e0c0a;--s1:#17140f;--s2:#1f1b15;--line:rgba(243,237,227,.11);--txt:#f3ede3;--mut:#a39a8a;--gold:#c9a86a;--gold2:#e4cb98;
+--out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom));overscroll-behavior:none}
+button,a,summary,select{touch-action:manipulation;font-family:inherit}
+button{cursor:pointer;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) 18px 14px;border-bottom:1px solid var(--line)}
+.mark{width:34px;height:34px;color:var(--gold);flex:none}
+.mark svg{width:100%;height:100%;display:block}
+header h1{font:500 15px/1 var(--serif);letter-spacing:.22em;text-transform:uppercase}
+header p{color:var(--mut);font-size:12px;margin-top:6px;letter-spacing:.02em}
+.perks{display:flex;gap:0;overflow-x:auto;padding:12px 18px;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .perks::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.perks span{flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;color:var(--acc2)}
-.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:18px;padding:8px 14px;font-size:13.5px}
-.chips button.on{background:var(--acc);border-color:var(--acc);color:#06122b;font-weight:600}
-.sel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:2px 16px 8px}
-.sel select{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:9px 8px;font-size:13px;appearance:none;-webkit-appearance:none}
-.cnt{padding:2px 16px 10px;color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between}
-.cnt a{color:var(--acc);text-decoration:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0d1328}
-.card .b{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
-.card h3{font-size:13px;font-weight:500;line-height:1.3}
-.card .p{margin-top:auto;font-weight:700;font-size:17px;color:var(--acc2)}
+.perks span{flex:none;color:var(--mut);font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.perks span+span::before{content:"";display:inline-block;width:4px;height:4px;margin:0 12px 1px;background:var(--gold);transform:rotate(45deg);opacity:.8}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 2px;scrollbar-width:none}
+.chips button{flex:none;background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 15px;font-size:13.5px;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s var(--out)}
+.chips button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,168,106,.1)}
+.chips button:active{transform:scale(.97)}
+.sel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 18px 6px}
+.sel select{width:100%;background:var(--s1);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:16px;appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
+.cnt{padding:8px 18px 12px;color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between}
+.cnt a{color:var(--gold);text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 18px}
+.card{display:flex;flex-direction:column;cursor:pointer;transition:transform .16s var(--out)}
+.card:active{transform:scale(.98)}
+.card .im{border-radius:12px;overflow:hidden;background:var(--s1);aspect-ratio:3/4;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{padding:9px 2px 0;display:flex;flex-direction:column;gap:3px}
+.card h3{font-size:12.5px;font-weight:400;line-height:1.35;color:var(--mut)}
+.card .p{font:500 17px/1.2 var(--serif);color:var(--txt);font-variant-numeric:lining-nums}
+.card.in{animation:rise .42s var(--out) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
-.info{margin:22px 16px 0;display:grid;gap:10px}
-.info h2{font-size:17px;margin-bottom:2px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+.info{margin:30px 18px 0;display:grid;gap:0}
+.info h2{font:500 20px/1.2 var(--serif);margin-bottom:10px}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";float:right;color:var(--acc)}
-details[open] summary::after{content:"−"}
-details p,details ol{margin-top:8px;color:#cfdaf7;font-size:13.5px}
-details ol{padding-left:18px;display:grid;gap:5px}
-.modal{position:fixed;inset:0;background:#000;display:none;z-index:9;height:100dvh;overflow:hidden}
-.modal.open{display:block}
+summary::after{content:"+";color:var(--gold);font-weight:300;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p,details ol{margin-top:10px;color:var(--mut);font-size:13.5px}
+details ol{padding-left:18px;display:grid;gap:6px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 18px;letter-spacing:.02em}
+/* ---------- viewer ---------- */
+.modal{position:fixed;inset:0;background:#000;z-index:9;height:100dvh;overflow:hidden;visibility:hidden;opacity:0;transform:scale(.985);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s;overscroll-behavior:contain}
+.modal.open{visibility:visible;opacity:1;transform:none;transition:opacity .26s var(--out),transform .26s var(--out)}
 .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
 .stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-.tap{position:absolute;inset:0}
-.pp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:30px;display:none;align-items:center;justify-content:center;pointer-events:none}
-.pp.show{display:flex}
-.bar{position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.25);z-index:3}
-.bar i{display:block;height:100%;width:0;background:#fff}
-.fab{position:absolute;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.back{left:12px;top:calc(env(safe-area-inset-top) + 12px);font-size:24px}
+.tap{position:absolute;inset:0;touch-action:pan-y}
+.pp{position:absolute;left:50%;top:42%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(14,12,10,.5);border:1px solid rgba(243,237,227,.18);color:var(--txt);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .16s ease,transform .16s var(--out)}
+.pp.show{opacity:1;transform:none}
+.pp svg{width:22px;height:22px;fill:currentColor}
+.bar{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(243,237,227,.16);z-index:6}
+.bar i{display:block;height:100%;width:0;background:var(--gold2)}
+.fab{position:absolute;z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,237,227,.16);background:rgba(14,12,10,.46);color:var(--txt);display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .16s var(--out),background-color .16s ease}
+.fab:active{transform:scale(.94)}
+.fab svg{width:21px;height:21px}
+.back{left:12px;top:calc(env(safe-area-inset-top) + 14px)}
 .side{right:12px}
-.cnt2{position:absolute;z-index:4;right:12px;top:calc(env(safe-area-inset-top) + 12px);background:rgba(0,0,0,.5);color:#fff;border-radius:14px;padding:6px 10px;font-size:12.5px}
-.panel{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(10,14,30,0) 0,rgba(10,14,30,.92) 28px,#0a0e1e 60px);padding:40px 16px calc(env(safe-area-inset-bottom) + 14px);max-height:82dvh;overflow:auto;transition:transform .25s}
+.nav{position:absolute;z-index:5;top:38%;width:56px;height:120px;margin-top:-60px;border:0;background:none;color:#fff;display:flex;align-items:center;opacity:.55;transition:opacity .16s ease,transform .16s var(--out)}
+.nav svg{width:30px;height:30px;filter:drop-shadow(0 0 3px rgba(0,0,0,.7))}
+.nav.l{left:0;justify-content:flex-start;padding-left:8px}
+.nav.r{right:0;justify-content:flex-end;padding-right:8px}
+.nav:active{opacity:1;transform:scale(.9)}
+.nav[hidden]{display:none}
+.modal.exp .side,.modal.exp .nav{opacity:0;pointer-events:none}
+.side,.nav{transition-property:opacity,transform}
+.cnt2{position:absolute;z-index:6;right:14px;top:calc(env(safe-area-inset-top) + 24px);color:rgba(243,237,227,.8);font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:7;background:linear-gradient(180deg,rgba(14,12,10,0) 0,rgba(14,12,10,.9) 30px,var(--bg) 64px);padding:44px 18px calc(env(safe-area-inset-bottom) + 14px);max-height:84dvh;overflow:auto;overscroll-behavior:contain;transition:transform .32s var(--drawer)}
 .panel.hide{transform:translateY(100%)}
-.panel.open{background:#0a0e1e;padding-top:14px}
+.panel.open{background:var(--bg);padding-top:16px}
 .hd{display:flex;align-items:flex-start;gap:10px}
-.hd h2{font-size:16px;line-height:1.3;flex:1}
-.more{flex:none;background:none;border:0;color:var(--acc);font-size:13px;padding:4px 0}
-.par{color:var(--mut);margin:8px 0;font-size:13.5px;display:none}
+.hd h2{font:500 17px/1.3 var(--serif);flex:1}
+.more{flex:none;background:none;border:0;color:var(--gold);font-size:13px;padding:6px 0 6px 8px}
+.par{color:var(--mut);margin:8px 0 0;font-size:13.5px;display:none}
 .panel.open .par,.panel.open ul.f,.panel.open .ask,.panel.open .q{display:block}
-.price{font-size:26px;font-weight:700;color:var(--acc2);margin:8px 0}
-ul.f{list-style:none;padding:0;display:none;gap:8px;margin:10px 0 14px;font-size:13.5px;color:#cfdaf7}
-ul.f li{margin-bottom:8px}
-.btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#8fc0ff,#5d93ee);color:#06122b}
-.ask{margin-top:14px;color:var(--mut);font-size:12.5px;display:none}
-.q{display:none;gap:8px;margin-top:8px}
-.q button{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 13px;font-size:13.5px;margin-bottom:8px;width:100%}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 16px}
-.btn.ghost{background:rgba(255,255,255,.08);color:#dfe6ff;border:1px solid rgba(255,255,255,.14);margin-top:8px}
-.shs{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
-.shb{width:100%;background:#12172b;border-radius:20px 20px 0 0;padding:18px 16px 22px;box-sizing:border-box}
-.shb h4{margin:0 0 6px;font-size:18px;color:#fff}.shb p{margin:0 0 14px;font-size:13px;color:#9aa6c9;line-height:1.4}
-.shb .btn{margin-top:8px}.shb .cl{width:100%;margin-top:10px;background:none;border:0;color:#9aa6c9;font-size:14px;padding:8px}
+.price{font:500 28px/1.1 var(--serif);color:var(--gold2);margin:10px 0 14px;font-variant-numeric:lining-nums}
+ul.f{list-style:none;padding:0;display:none;margin:4px 0 16px;font-size:13.5px;color:var(--mut)}
+ul.f li{margin-bottom:9px;padding-left:16px;position:relative}
+ul.f li::before{content:"";position:absolute;left:1px;top:.6em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:15.5px;font-weight:600;letter-spacing:.01em;background:var(--gold);color:#17120a;transition:transform .16s var(--out),background-color .16s ease}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:none;color:var(--txt);border:1px solid var(--line);margin-top:8px;font-weight:500}
+.btn.ghost svg,.btn svg{width:18px;height:18px;vertical-align:-4px;margin-right:8px}
+.ask{margin-top:16px;color:var(--mut);font-size:12.5px;display:none}
+.q{display:none;margin-top:8px}
+.q button{text-align:left;background:var(--s1);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-size:13.5px;margin-bottom:8px;width:100%;transition:transform .16s var(--out)}
+.q button:active{transform:scale(.98)}
+.shs{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;animation:fade .2s ease both}
+.shb{width:100%;background:var(--s1);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);animation:sheet .34s var(--drawer) both}
+.shb h4{font:500 19px/1.2 var(--serif);margin-bottom:6px}
+.shb p{font-size:13px;color:var(--mut);line-height:1.45;margin-bottom:16px}
+.shb .cl{width:100%;margin-top:6px;background:none;border:0;color:var(--mut);font-size:14px;padding:10px}
+@keyframes fade{from{opacity:0}}@keyframes sheet{from{transform:translateY(100%)}}
+@media (hover:hover) and (pointer:fine){.chips button:hover{border-color:rgba(201,168,106,.5)}.nav:hover{opacity:.95}.btn:hover{background:var(--gold2)}.btn.ghost:hover{background:rgba(243,237,227,.05)}.fab:hover{background:rgba(14,12,10,.7)}.q button:hover{background:var(--s2)}}
+@media (prefers-reduced-motion:reduce){.modal,.modal.open,.panel,.shb{transition-duration:.01s;transform:none}.card.in,.shs{animation:none}.card:active,.btn:active,.fab:active{transform:none}}
 </style></head><body>
-<header><img src="logo.png" alt=""><div><h1>Unreal Diamonds</h1><p>Ювелирные украшения с камнями</p></div></header>
-<div class="perks"><span>🚚 Доставка по России — 7 дней</span><span>🌍 По миру 7–14 дней</span><span>🔒 Оплата через гаранта</span><span>✅ Независимая экспертиза</span></div>
+<header><div class="mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 24 22 14h20l8 10-18 28z"/><path d="M14 24h36M22 14l5 10 5-10 5 10 5-10M27 24l5 28 5-28"/></svg></div><div><h1>Unreal Diamonds</h1><p>Украшения с камнями · выкуп и проверка</p></div></header>
+<div class="perks"><span>Доставка по России 7 дней</span><span>По миру 7–14 дней</span><span>Оплата через гаранта</span><span>Независимая экспертиза</span></div>
 <div class="chips" id="cats"></div>
 <div class="chips" id="cols"></div>
 <div class="sel">
  <select id="fp"><option value="">Любая цена</option><option value="0-100000">до 100 000 ₽</option><option value="100000-200000">100–200 тыс. ₽</option><option value="200000-400000">200–400 тыс. ₽</option><option value="400000-9999999">от 400 тыс. ₽</option></select>
  <select id="fw"><option value="">Любой вес</option><option value="0-1.5">до 1.5 ct</option><option value="1.5-3">1.5–3 ct</option><option value="3-5">3–5 ct</option><option value="5-999">от 5 ct</option></select>
- <select id="so"><option value="">По умолчанию</option><option value="pa">Цена ↑</option><option value="pd">Цена ↓</option><option value="wa">Вес ↑</option><option value="wd">Вес ↓</option></select>
+ <select id="so"><option value="">Сортировка</option><option value="pa">Цена ↑</option><option value="pd">Цена ↓</option><option value="wa">Вес ↑</option><option value="wd">Вес ↓</option></select>
 </div>
 <div class="cnt"><span id="n"></span><a href="#" id="rs">Сбросить</a></div>
 <div class="grid" id="grid"></div>
@@ -88,17 +123,21 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:22px 16px}
  <details><summary>Оплата через гаранта</summary><p>Можно оплатить через гаранта (2% от сделки). Деньги хранятся у гаранта. Изделие попадает к мастеру в вашем городе, он вскрывает коробку на видео и подтверждает, что это то самое изделие. После этого деньги получает продавец.</p></details>
  <details><summary>Что входит в цену</summary><p>Цены указаны в рублях и включают выкуп и проверку изделия. Стоимость доставки в ваш город уточняйте у менеджера при заказе.</p></details>
 </section>
-<footer>Расчёт в рублях.<br>Полную стоимость уточняйте при заказе.</footer>
+<footer>Расчёт в рублях · полную стоимость уточняйте при заказе</footer>
 <div class="modal" id="m"></div>
 <script>
 const ADMIN='durov'; // username менеджера в Telegram, без @ (заглушка)
-const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0a0e1e');tg.setBackgroundColor('#0a0e1e')}catch(e){}}
-let items=[],lastList=[];
+const SITE='https://kikikiki2121.github.io/unreal-diamonds/';
+const IC={"back": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m14.5 5.5-6.5 6.5 6.5 6.5\"/></svg>", "prev": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m14.5 5-7 7 7 7\"/></svg>", "next": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9.5 5 7 7-7 7\"/></svg>", "share": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V4M8 8l4-4 4 4M6 12v6.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V12\"/></svg>", "expand": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/></svg>", "shrink": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 10h-5V5M5 14h5v5M14 10l6-6M10 14l-6 6\"/></svg>", "story": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke-dasharray=\"3 2.4\"/><path d=\"M12 8.5v7M8.5 12h7\"/></svg>", "friend": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 4 10.5 13.5M20 4l-6 16-3.5-6.5L4 10z\"/></svg>", "link": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg>"};
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#0e0c0a');tg.setBackgroundColor('#0e0c0a');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+const nativeBack=!!(tg&&tg.BackButton&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.1')&&tg.platform!=='unknown');
+let items=[],lastList=[],first=true;
 const CATS=[['','Все'],['ring','Кольца'],['earrings','Серьги'],['pendant','Колье и подвески']];
 const COLS=[['','Любой цвет'],['white','Бесцветные'],['pink','Розовые'],['yellow','Жёлтые'],['blue','Голубые'],['green','Зелёные']];
 let cat='',col='';
-const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
-const rub=i=>fmt(i.rub)+' ₽';
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+const rub=i=>fmt(i.rub)+' ₽';
 function chips(el,arr,cur,set){el.innerHTML=arr.map(([k,l])=>`<button data-k="${k}" class="${k===cur?'on':''}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.k);draw()}}}
 function range(v){if(!v)return null;const[a,b]=v.split('-').map(Number);return[a,b]}
 function draw(){
@@ -107,15 +146,16 @@ function draw(){
  let l=items.filter(i=>(!cat||i.cat===cat)&&(!col||i.color===col)&&(!p||(i.rub>=p[0]&&i.rub<p[1]))&&(!w||(i.ct>=w[0]&&i.ct<w[1])));
  const s=so.value;if(s==='pa')l.sort((a,b)=>a.rub-b.rub);if(s==='pd')l.sort((a,b)=>b.rub-a.rub);if(s==='wa')l.sort((a,b)=>a.ct-b.ct);if(s==='wd')l.sort((a,b)=>b.ct-a.ct);
  lastList=l;n.textContent='Найдено: '+l.length;
- grid.innerHTML=l.length?l.map(i=>`<div class="card" data-id="${i.id}"><img loading="lazy" src="${i.img}" alt=""><div class="b"><h3>${i.title}</h3><div class="p">${rub(i)}</div></div></div>`).join(''):'<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.</div>';
+ grid.innerHTML=l.length?l.map((i,k)=>`<div class="card${first&&k<8?' in':''}" data-id="${i.id}" style="${first&&k<8?'animation-delay:'+(k*45)+'ms':''}"><div class="im"><img loading="lazy" src="${i.img}" alt=""></div><div class="b"><h3>${i.title}</h3><div class="p">${rub(i)}</div></div></div>`).join(''):'<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.</div>';
+ first=false;
 }
 [fp,fw,so].forEach(e=>e.onchange=draw);
 rs.onclick=e=>{e.preventDefault();cat='';col='';fp.value='';fw.value='';so.value='';draw()};
+function openLink(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
 function send(i,q){
  const ref='Украшение: '+i.title+' ('+i.params+'), '+rub(i)+', арт. '+i.id+'.';
  const msg='Привет! Меня заинтересовало это украшение. '+ref+' '+q;
- const url='https://t.me/'+ADMIN+'?text='+encodeURIComponent(msg);
- if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');
+ openLink('https://t.me/'+ADMIN+'?text='+encodeURIComponent(msg));
 }
 const QS=[
  ['Как проходит оплата и какие гарантии?','Расскажите, как проходит оплата и какие гарантии.'],
@@ -124,66 +164,73 @@ const QS=[
  ['Можно посмотреть ещё фото и видео?','Можно ли посмотреть ещё фото и видео этого изделия?'],
  ['Есть похожие варианты?','Есть ли похожие варианты, может быть, другой вес или цена?']
 ];
-let list=[],cur=0,pn=0;
-function view(){return list}
+let list=[],cur=0,closeTimer=0;
 function open_(i){
+ clearTimeout(closeTimer);
  list=lastList.slice();cur=list.findIndex(x=>x.id===i.id);if(cur<0){list=[i];cur=0}
- render();m.classList.add('open');document.body.style.overflow='hidden';
+ render(0);m.classList.add('open');document.body.style.overflow='hidden';
  if(tg&&tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(close_)}
+ try{history.replaceState(null,'','#i='+i.id)}catch(e){}
 }
-function render(){
+function render(dir){
  const i=list[cur];
- m.innerHTML=`<div class="stage"><video id="vd" src="${i.video}" poster="${i.img}" preload="auto" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture></video><div class="tap" id="tap"></div><div class="pp" id="pp">▶</div></div>
- <div class="bar" id="bar" style="bottom:0"><i id="bi"></i></div>
- <button class="fab back" id="bk" aria-label="Назад">‹</button>
+ m.innerHTML=`<div class="stage" id="st"><video id="vd" src="${i.video}" poster="${i.img}" preload="auto" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture></video><div class="tap" id="tap"></div><div class="pp" id="pp"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></div></div>
+ <div class="bar"><i id="bi"></i></div>
+ ${nativeBack?'':`<button class="fab back" id="bk" aria-label="Назад">${IC.back}</button>`}
  <div class="cnt2">${cur+1} / ${list.length}</div>
- <button class="fab side" id="snd" style="bottom:calc(var(--ph,200px) + 66px)" aria-label="Звук">🔇</button>
- <button class="fab side" id="sh" style="bottom:calc(var(--ph,200px) + 120px)" aria-label="Поделиться желанием">♡</button>
- <button class="fab side" id="fs" style="bottom:calc(var(--ph,200px) + 12px)" aria-label="Развернуть видео">⤢</button>
- <div class="panel" id="pn"><div class="hd"><h2>${i.title}</h2><button class="more" id="mo">Подробнее ⌃</button></div>
+ <button class="nav l" id="pv" aria-label="Предыдущее" ${cur===0?'hidden':''}>${IC.prev}</button>
+ <button class="nav r" id="nx" aria-label="Следующее" ${cur===list.length-1?'hidden':''}>${IC.next}</button>
+ <button class="fab side" id="sh" style="bottom:calc(var(--ph,200px) + 62px)" aria-label="Поделиться желанием">${IC.share}</button>
+ <button class="fab side" id="fs" style="bottom:calc(var(--ph,200px) + 12px)" aria-label="Развернуть видео">${IC.expand}</button>
+ <div class="panel" id="pn"><div class="hd"><h2>${i.title}</h2><button class="more" id="mo">Подробнее</button></div>
  <div class="par">${i.params}</div>
  <div class="price">${rub(i)}</div>
- <ul class="f"><li>✅ Проверяем изделие до выкупа, после выкупа — независимая экспертиза у мастера и дополнительный сертификат на камень (камень выращен в лаборатории)</li><li>🚚 Доставка по России — 7 дней, по миру — 7–14 дней</li><li>🔒 Можно оплатить через гаранта (2% от сделки)</li></ul>
+ <ul class="f"><li>Проверяем изделие до выкупа. После выкупа независимая экспертиза у мастера и дополнительный сертификат на камень (камень выращен в лаборатории)</li><li>Доставка по России 7 дней, по миру 7–14 дней</li><li>Можно оплатить через гаранта (2% от сделки)</li></ul>
  <button class="btn" id="ord">Заказать — написать менеджеру</button>
- <button class="btn ghost" id="wish">💌 Поделиться желанием</button>
+ <button class="btn ghost" id="wish">${IC.share}Поделиться желанием</button>
  <div class="ask">Или спросите о главном:</div><div class="q" id="q">${QS.map((x,k)=>`<button data-k="${k}">${x[0]}</button>`).join('')}</div></div>`;
  const v=document.getElementById('vd'),pnl=document.getElementById('pn');
  const setPh=()=>m.style.setProperty('--ph',(pnl.classList.contains('hide')?0:pnl.offsetHeight)+'px');
  setTimeout(setPh,50);
+ if(dir)st.animate([{opacity:0,transform:'translateX('+(dir*28)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
  const biEl=document.getElementById('bi');v.ontimeupdate=()=>{biEl.style.width=(v.currentTime/(v.duration||1)*100)+'%'};
- tap.onclick=()=>{if(v.paused){v.play();pp.classList.remove('show')}else{v.pause();pp.textContent='▶';pp.classList.add('show')}};
- snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'🔇':'🔊'};
- fs.onclick=()=>{const h=pnl.classList.toggle('hide');fs.textContent=h?'⤡':'⤢';setPh()};
- mo.onclick=()=>{const o=pnl.classList.toggle('open');mo.textContent=o?'Свернуть ⌄':'Подробнее ⌃';setTimeout(setPh,30)};
- bk.onclick=close_;
+ tap.onclick=()=>{if(v.paused){v.play();pp.classList.remove('show')}else{v.pause();pp.classList.add('show')}};
+ fs.onclick=()=>{const h=pnl.classList.toggle('hide');fs.innerHTML=h?IC.shrink:IC.expand;setPh()};
+ mo.onclick=()=>{const o=pnl.classList.toggle('open');m.classList.toggle('exp',o);mo.textContent=o?'Свернуть':'Подробнее';setTimeout(setPh,30)};
+ if(!nativeBack)bk.onclick=close_;
+ pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
  sh.onclick=wish.onclick=()=>shareSheet(i);
  ord.onclick=()=>send(i,'Есть мысли его заказать? Не могли бы рассказать подробнее, как происходит оплата, какие гарантии и вообще, может быть, есть какая-то ещё информация?');
  q.onclick=e=>{const b=e.target.closest('button');if(b)send(i,QS[b.dataset.k][1])};
  let sx=0,sy=0;
  m.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
- m.ontouchend=e=>{if(pnl.contains(e.target))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?1:-1)}else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5){close_()}};
+ m.ontouchend=e=>{if(pnl.contains(e.target)||e.target.closest('.shs'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){go(dx<0?1:-1)}else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5){close_()}};
+ // соседнее видео подгружаем заранее
+ [list[cur+1],list[cur-1]].forEach(x=>{if(x){const l=new Image();l.src=x.img}});
 }
-const SITE='https://kikikiki2121.github.io/unreal-diamonds/';
+function go(d){const n=cur+d;if(n<0||n>=list.length)return;cur=n;render(d);try{history.replaceState(null,'','#i='+list[cur].id)}catch(e){}}
+function close_(){m.classList.remove('open');document.body.style.overflow='';if(tg&&tg.BackButton){tg.BackButton.offClick(close_);tg.BackButton.hide()}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!m.classList.contains('open'))m.innerHTML=''},240)}
+document.addEventListener('keydown',e=>{if(!m.classList.contains('open'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Escape')close_()});
 function itemLink(i){return SITE+'#i='+i.id}
-function shareText(i){return '✨ Моё желание — '+i.title+' ('+i.params+'), '+rub(i)+'. Посмотри, какая красота:'}
+function shareText(i){return 'Моё желание — '+i.title+' ('+i.params+'), '+rub(i)+'. Посмотри, какая красота:'}
 function shareSheet(i){
  let o=document.getElementById('shs');if(o)o.remove();
  const d=document.createElement('div');d.id='shs';d.className='shs';
  d.innerHTML=`<div class="shb"><h4>Рассказать о желании</h4><p>Отправьте ссылку именно на это украшение: себе в историю или тому, кто сможет его подарить.</p>
- <button class="btn" data-a="story">📲 В историю Telegram</button>
- <button class="btn ghost" data-a="friend">👤 Отправить другу</button>
- <button class="btn ghost" data-a="copy">🔗 Скопировать ссылку</button>
+ <button class="btn" data-a="story">${IC.story}В историю Telegram</button>
+ <button class="btn ghost" data-a="friend">${IC.friend}Отправить другу</button>
+ <button class="btn ghost" data-a="copy">${IC.link}Скопировать ссылку</button>
  <button class="cl" data-a="x">Закрыть</button></div>`;
  m.appendChild(d);
- d.onclick=e=>{const b=e.target.closest('button');if(e.target===d||(b&&b.dataset.a==='x')){d.remove();return}if(!b)return;const a=b.dataset.a,url=itemLink(i);
-  if(a==='friend'){const u='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText(i));if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');d.remove()}
-  else if(a==='story'){if(tg&&tg.shareToStory){try{tg.shareToStory(SITE+i.video,{text:'✨ '+i.title+' — '+rub(i),widget_link:{url:url,name:'Смотреть украшение'}});d.remove();return}catch(err){}}
-   const u='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText(i));if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');d.remove()}
-  else if(a==='copy'){const done=()=>{b.textContent='✅ Ссылка скопирована'};try{navigator.clipboard.writeText(url).then(done,done)}catch(err){done()}}
+ const fr=()=>openLink('https://t.me/share/url?url='+encodeURIComponent(itemLink(i))+'&text='+encodeURIComponent(shareText(i)));
+ d.onclick=e=>{const b=e.target.closest('button');if(e.target===d||(b&&b.dataset.a==='x')){d.remove();return}if(!b)return;const a=b.dataset.a;
+  if(a==='friend'){fr();d.remove()}
+  else if(a==='story'){if(tg&&tg.shareToStory&&tg.isVersionAtLeast&&tg.isVersionAtLeast('7.8')){try{tg.shareToStory(SITE+i.video,{text:i.title+' — '+rub(i),widget_link:{url:itemLink(i),name:'Смотреть украшение'}});d.remove();return}catch(err){}}fr();d.remove()}
+  else if(a==='copy'){const done=()=>{b.lastChild.textContent='Ссылка скопирована'};try{navigator.clipboard.writeText(itemLink(i)).then(done,done)}catch(err){done()}}
  };
 }
-function go(d){const n=cur+d;if(n<0||n>=list.length)return;cur=n;render()}
-function close_(){m.classList.remove('open');document.body.style.overflow='';m.innerHTML='';if(tg&&tg.BackButton){tg.BackButton.offClick(close_);tg.BackButton.hide()}}
 grid.onclick=e=>{const c=e.target.closest('.card');if(c)open_(items.find(x=>x.id==c.dataset.id))};
 fetch('items.json').then(r=>r.json()).then(j=>{items=j;draw();const h=(location.hash.match(/i=(\w+)/)||[])[1];const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;const id=h||(sp&&(sp.match(/item_(\w+)/)||[])[1]);if(id){const it=items.find(x=>String(x.id)===String(id));if(it)open_(it)}});
 </script></body></html>
